@@ -180,6 +180,34 @@
 
 
 
+    <!-- 02 ABOUT -->
+    <section id="about" data-screen-label="02 About" style="max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,64px);">
+      <div class="about-grid" data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(56px,7vw,96px);align-items:center;">
+        <div class="about-photo" style="display:none;position:relative;max-width:420px;width:100%;justify-self:center;">
+          <div style="position:absolute;inset:0;transform:translate(16px,16px) rotate(3deg);background:#e64243;border-radius:999px 999px 22px 22px;"></div>
+          <div style="position:relative;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;background:#fbd9e3;transform:rotate(-1.5deg);">
+            <image-slot id="about-photo" shape="rect" placeholder="תמונה אישית שלי"></image-slot>
+          </div>
+          <div class="about-badge" dir="ltr" style="position:absolute;bottom:-18px;right:-8px;background:#6f0f18;color:#fbd9e3;border-radius:999px;padding:10px 20px;box-shadow:0 7px 16px -3px rgba(0,0,0,0.2);transform:rotate(-4deg);font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;line-height:1;">@liron.sayag</div>
+        </div>
+
+        <div class="about-text" style="max-width:780px;margin:0 auto;text-align:center;">
+          <h2 class="about-h2" dir="ltr" style="margin:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;line-height:.95;">
+            <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.045em;color:#6f0f18;">LET'S GET</span>
+            <span style="display:inline-block;background:#6f0f18;color:#fbd9e3;border-radius:999px;padding:.04em .45em .12em;box-shadow:0 .08em .22em -.04em rgba(0,0,0,.22);transform:rotate(-2.5deg);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(3rem,6.5vw,5.4rem);letter-spacing:-.02em;">TO KNOW</span>
+          </h2>
+          <div class="about-name" style="margin:clamp(40px,5vw,56px) 0 24px;">
+            <span style="display:inline-block;background:#e64243;color:#6f0f18;border-radius:14px;padding:6px 22px 10px;box-shadow:0 8px 19px -4px rgba(0,0,0,0.2);transform:rotate(-3deg);font-family:'Assistant',sans-serif;font-weight:800;font-size:clamp(2rem,3.8vw,2.9rem);line-height:1.1;">אני לירון</span>
+          </div>
+          <p style="margin:0 auto 18px;font-size:1.4rem;line-height:1.7;color:#4a2b30;max-width:56ch;text-wrap:pretty;">אני אוהבת ליצור, לקחת רעיון ולהפוך אותו לתוכן יצירתי, מקורי ומושך את העין.</p>
+          <p style="margin:0 auto;font-size:1.4rem;line-height:1.7;color:#4a2b30;max-width:56ch;text-wrap:pretty;">בעזרת הידע והיצירתיות שלי, אני רוצה לעזור לעסקים ומותגים ליצור נוכחות דיגיטלית בולטת, יצירתית ושמרגישה באמת אותנטית וכזאת שאנשים יכולים להתחבר אליה וש<strong style="font-weight:800;color:#6f0f18;background:linear-gradient(transparent 58%,#fbd9e3 58%);">מביאה למכירות!</strong></p>
+          <div style="margin-top:40px;">
+            <button onClick="{{ goProjects }}" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#6f0f18;color:#fbd9e3;font-family:'Assistant',sans-serif;font-weight:800;font-size:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-2px);">לצפייה בעבודות</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- WHY -->
     <section id="why" style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,104px) clamp(20px,4vw,64px) clamp(24px,4vw,48px);">
       <h2 dir="ltr" data-reveal="1" style="margin:0 0 clamp(16px,2vw,22px);display:flex;justify-content:flex-end;align-items:center;gap:.25em;flex-wrap:wrap;line-height:1;">
@@ -386,34 +414,6 @@
       </div>
     </section>
 
-    <!-- 02 ABOUT -->
-    <section id="about" data-screen-label="02 About" style="max-width:1180px;margin:0 auto;padding:clamp(64px,9vw,112px) clamp(20px,4vw,64px);">
-      <div class="about-grid" data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(56px,7vw,96px);align-items:center;">
-        <div class="about-photo" style="display:none;position:relative;max-width:420px;width:100%;justify-self:center;">
-          <div style="position:absolute;inset:0;transform:translate(16px,16px) rotate(3deg);background:#e64243;border-radius:999px 999px 22px 22px;"></div>
-          <div style="position:relative;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;background:#fbd9e3;transform:rotate(-1.5deg);">
-            <image-slot id="about-photo" shape="rect" placeholder="תמונה אישית שלי"></image-slot>
-          </div>
-          <div class="about-badge" dir="ltr" style="position:absolute;bottom:-18px;right:-8px;background:#6f0f18;color:#fbd9e3;border-radius:999px;padding:10px 20px;box-shadow:0 7px 16px -3px rgba(0,0,0,0.2);transform:rotate(-4deg);font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;line-height:1;">@liron.sayag</div>
-        </div>
-
-        <div class="about-text" style="max-width:780px;margin:0 auto;text-align:center;">
-          <h2 class="about-h2" dir="ltr" style="margin:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;line-height:.95;">
-            <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.045em;color:#6f0f18;">LET'S GET</span>
-            <span style="display:inline-block;background:#6f0f18;color:#fbd9e3;border-radius:999px;padding:.04em .45em .12em;box-shadow:0 .08em .22em -.04em rgba(0,0,0,.22);transform:rotate(-2.5deg);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(3rem,6.5vw,5.4rem);letter-spacing:-.02em;">TO KNOW</span>
-          </h2>
-          <div class="about-name" style="margin:clamp(40px,5vw,56px) 0 24px;">
-            <span style="display:inline-block;background:#e64243;color:#6f0f18;border-radius:14px;padding:6px 22px 10px;box-shadow:0 8px 19px -4px rgba(0,0,0,0.2);transform:rotate(-3deg);font-family:'Assistant',sans-serif;font-weight:800;font-size:clamp(2rem,3.8vw,2.9rem);line-height:1.1;">אני לירון</span>
-          </div>
-          <p style="margin:0 auto 18px;font-size:1.4rem;line-height:1.7;color:#4a2b30;max-width:56ch;text-wrap:pretty;">אני אוהבת ליצור, לקחת רעיון ולהפוך אותו לתוכן יצירתי, מקורי ומושך את העין.</p>
-          <p style="margin:0 auto;font-size:1.4rem;line-height:1.7;color:#4a2b30;max-width:56ch;text-wrap:pretty;">בעזרת הידע והיצירתיות שלי, אני רוצה לעזור לעסקים ומותגים ליצור נוכחות דיגיטלית בולטת, יצירתית ושמרגישה באמת אותנטית וכזאת שאנשים יכולים להתחבר אליה וש<strong style="font-weight:800;color:#6f0f18;background:linear-gradient(transparent 58%,#fbd9e3 58%);">מביאה למכירות!</strong></p>
-          <div style="margin-top:40px;">
-            <a href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%9B%D7%99%D7%A8%20%F0%9F%99%82" target="_blank" rel="noopener" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#6f0f18;color:#fbd9e3;font-family:'Assistant',sans-serif;font-weight:800;font-size:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-2px);color:#fbd9e3;">בואו נכיר</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 05 CONTACT -->
     <section id="contact" data-screen-label="05 Contact" style="max-width:1180px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(20px,4vw,64px);">
       <div data-reveal="1">
@@ -527,8 +527,8 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;tiltElements&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;staggerPhones&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Gallery&quot;}}">
-const PAGES = ['cover', 'services', 'projects', 'about', 'contact'];
-const NAV_LABELS = ['ראשי', 'שירותים', 'עבודות', 'היכרות', 'יצירת קשר'];
+const PAGES = ['cover', 'about', 'services', 'projects', 'contact'];
+const NAV_LABELS = ['ראשי', 'היכרות', 'שירותים', 'עבודות', 'יצירת קשר'];
 const CATS = [
   { key: 'beauty', title: 'ביוטי וטיפוח', count: 4 },
   { key: 'digital', title: 'מוצרים דיגיטליים', count: 4 },
@@ -727,7 +727,7 @@ class Component extends DCLogic {
     }));
     return {
       mainRef: this.mainRef,
-      goCover: () => this.go(0), goServices: () => this.go(1), goProjects: () => this.go(2), goAbout: () => this.go(3), goContact: () => this.go(4), showFab: this.state.fab && !this.state.modal,
+      goCover: () => this.go(0), goAbout: () => this.go(1), goServices: () => this.go(2), goProjects: () => this.go(3), goContact: () => this.go(4), showFab: this.state.fab && !this.state.modal,
       ...this.modalVals(),
       carousels: CATS.map(c => { const st = this.state.car[c.key] || { p: 0, v: 1 }; const w = Math.max(0.12, Math.min(1, st.v)); return { title: c.title, desc: DESC[c.key] || '', anchor: 'car-' + c.key, ref: el => { if (el) this.carRefs[c.key] = el; }, onScroll: () => this.carUpdate(c.key), prev: () => this.carScroll(c.key, -1), next: () => this.carScroll(c.key, 1), prevOp: st.p > 0.01 ? 1 : 0.35, nextOp: st.p < 0.99 && st.v < 0.99 ? 1 : 0.35, bar: (w * 100).toFixed(1) + '%', barStart: ((1 - w) * st.p * 100).toFixed(1) + '%', jump: () => { const el = document.getElementById('car-' + c.key); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, items: Array.from({ length: c.count }, (_, i) => ({ poster: 'videos/posters/' + c.key + '-' + (i + 1) + '.jpg', label: 'צפייה בסרטון ' + (i + 1) + ' - ' + c.title, open: () => this.openModal(c.key, i) })) }; }),
       nav: NAV_LABELS.map((label, i) => ({
