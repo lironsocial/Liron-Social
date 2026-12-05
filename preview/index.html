@@ -32,8 +32,10 @@
   <script src="./image-slot.js"></script>
   <style>
     html,body{margin:0;background:#f7f5f0;}
+    .tw-wrap.rv:not(.rv-in) .tw-c,.tw-wrap.rv:not(.rv-in) .tw-caret{animation-play-state:paused;}
+    .tw-wrap.rv-in .tw-c{animation-delay:calc(var(--d) - 400ms);}
     @media (max-width:900px){.who-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}.proc-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
-    @media (max-width:700px){.hdr-cta{display:none !important;}.why-grid,.proc-grid{gap:10px !important;}.why-grid h3,.proc-grid h3{font-size:1.08rem !important;}.why-grid p,.proc-grid p{font-size:.88rem !important;}.why-grid > div,.proc-grid > div{padding:14px !important;}.svc-grid article a{font-size:.85rem !important;}.hero-ctas a,.hero-ctas button{height:48px !important;font-size:15px !important;padding:0 18px !important;}}
+    @media (max-width:700px){#cover .glass-soft{min-height:0 !important;padding-top:36px !important;padding-bottom:36px !important;}.hdr-cta{display:none !important;}.why-grid,.proc-grid{gap:10px !important;}.why-grid h3,.proc-grid h3{font-size:1.08rem !important;}.why-grid p,.proc-grid p{font-size:.88rem !important;}.why-grid > div,.proc-grid > div{padding:14px !important;}.svc-grid article a{font-size:.85rem !important;}.hero-ctas a,.hero-ctas button{height:48px !important;font-size:15px !important;padding:0 18px !important;}}
     .car-track{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:18px 2px 10px;margin-top:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
     .car-track::-webkit-scrollbar{display:none;}
     .car-card{all:unset;cursor:pointer;position:relative;flex:0 0 calc((100% - 4 * clamp(14px,2vw,24px)) / 4.4);aspect-ratio:9/16;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#e9dcd8;box-shadow:0 14px 30px -16px rgba(0,0,0,.35);transition:transform 260ms cubic-bezier(.22,.61,.36,1),box-shadow 260ms ease;}
@@ -159,24 +161,11 @@
       <div class="glass-soft" dir="ltr" style="position:relative;min-height:calc(76vh - 68px);box-shadow:0 22px 60px -24px rgba(0,0,0,.28);border-radius:28px;display:grid;grid-template-rows:1fr auto;row-gap:clamp(8px,2vw,24px);padding:clamp(20px,3.5vw,44px);box-sizing:border-box;">
 
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,5vw,56px) 0 clamp(4px,1vw,12px);">
-          <div style="perspective:1200px;margin-bottom:clamp(28px,4vw,48px);">
-            <div class="ls-spin" style="width:clamp(200px,26vw,340px);">
-              <img class="ls-face" src="assets/logo.png" alt="Liron Social logo" style="position:relative;transform:translateZ(7px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(5px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(3.5px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(2px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(0.5px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(-1px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(-2.5px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(-4px);">
-              <img class="ls-layer" src="assets/logo.png" alt="" aria-hidden="true" style="transform:translateZ(-5.5px);">
-            </div>
-          </div>
           <h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 .22em;line-height:.9;">
             <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(3.6rem,12vw,10rem);letter-spacing:-.05em;color:#6f0f18;">LIRON</span>
             <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(4rem,13.5vw,11.25rem);letter-spacing:-.03em;color:#e64243;">SOCIAL</span>
           </h1>
-          <div style="margin-top:clamp(8px,1.2vw,16px);display:inline-flex;align-items:center;color:#6f0f18;font-family:'DM Sans',sans-serif;font-weight:500;font-size:clamp(10px,1.6vw,16px);letter-spacing:.06em;white-space:nowrap;max-width:100%;box-sizing:border-box;text-transform:uppercase;">UGC | Creative | Social Media Management</div>
+
           <p dir="rtl" style="margin:clamp(20px,2.6vw,30px) 0 0;font-family:'Assistant',sans-serif;font-weight:800;font-size:clamp(1.45rem,2.8vw,2.2rem);line-height:1.25;color:#6f0f18;">בלי גימיקים. בלי סיסמאות.<br>רק תוכן יפה שמרגיש אמיתי.</p>
           <p dir="rtl" style="margin:12px 0 0;font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.6;color:#4a2b30;max-width:46ch;">אני לירון - יוצרת UGC ומנהלת סושיאל. אני מצלמת, עורכת ומדייקת כל סרטון לשפה של המותג שלך.</p>
           <div dir="rtl" class="hero-ctas" style="margin-top:clamp(20px,2.6vw,30px);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
@@ -185,12 +174,6 @@
           </div>
         </div>
 
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-          <div style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(1.7rem,4.6vw,3.8rem);line-height:1.08;letter-spacing:-.035em;color:#6f0f18;display:flex;flex-direction:column;gap:clamp(8px,1vw,14px);" role="text" aria-label="YOUR BRAND, MY CREATIVE MIND.">
-            <span style="display:block;"><span style="white-space:nowrap;"><span class="tw-c" style="--d:600ms;">Y</span><span class="tw-c" style="--d:680ms;">O</span><span class="tw-c" style="--d:760ms;">U</span><span class="tw-c" style="--d:840ms;">R</span></span> <span style="white-space:nowrap;color:#e64243;"><span class="tw-c" style="--d:1000ms;">B</span><span class="tw-c" style="--d:1080ms;">R</span><span class="tw-c" style="--d:1160ms;">A</span><span class="tw-c" style="--d:1240ms;">N</span><span class="tw-c" style="--d:1320ms;">D</span><span class="tw-c" style="--d:1400ms;">,</span></span></span>
-            <span style="display:block;"><span style="white-space:nowrap;"><span class="tw-c" style="--d:1860ms;">M</span><span class="tw-c" style="--d:1940ms;">Y</span></span> <span style="white-space:nowrap;color:#e64243;"><span class="tw-c" style="--d:2100ms;">C</span><span class="tw-c" style="--d:2180ms;">R</span><span class="tw-c" style="--d:2260ms;">E</span><span class="tw-c" style="--d:2340ms;">A</span><span class="tw-c" style="--d:2420ms;">T</span><span class="tw-c" style="--d:2500ms;">I</span><span class="tw-c" style="--d:2580ms;">V</span><span class="tw-c" style="--d:2660ms;">E</span></span> <span style="white-space:nowrap;"><span class="tw-c" style="--d:2820ms;">M</span><span class="tw-c" style="--d:2900ms;">I</span><span class="tw-c" style="--d:2980ms;">N</span><span class="tw-c" style="--d:3060ms;">D</span></span><span style="white-space:nowrap;color:#e64243;"><span class="tw-c" style="--d:3220ms;">.</span></span><span class="tw-caret" style="--d:3680ms;" aria-hidden="true"></span></span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -502,7 +485,11 @@
         </div>
       </div>
 
-      <div data-reveal="1" dir="ltr" style="margin-top:clamp(88px,12vw,144px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.4vw,18px);text-align:center;">
+            <div class="tw-wrap" dir="ltr" data-reveal="1" style="text-align:center;align-items:center;margin:clamp(72px,10vw,120px) auto 0;font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(1.7rem,4.6vw,3.8rem);line-height:1.08;letter-spacing:-.035em;color:#6f0f18;display:flex;flex-direction:column;gap:clamp(8px,1vw,14px);" role="text" aria-label="YOUR BRAND, MY CREATIVE MIND.">
+            <span style="display:block;"><span style="white-space:nowrap;"><span class="tw-c" style="--d:600ms;">Y</span><span class="tw-c" style="--d:680ms;">O</span><span class="tw-c" style="--d:760ms;">U</span><span class="tw-c" style="--d:840ms;">R</span></span> <span style="white-space:nowrap;color:#e64243;"><span class="tw-c" style="--d:1000ms;">B</span><span class="tw-c" style="--d:1080ms;">R</span><span class="tw-c" style="--d:1160ms;">A</span><span class="tw-c" style="--d:1240ms;">N</span><span class="tw-c" style="--d:1320ms;">D</span><span class="tw-c" style="--d:1400ms;">,</span></span></span>
+            <span style="display:block;"><span style="white-space:nowrap;"><span class="tw-c" style="--d:1860ms;">M</span><span class="tw-c" style="--d:1940ms;">Y</span></span> <span style="white-space:nowrap;color:#e64243;"><span class="tw-c" style="--d:2100ms;">C</span><span class="tw-c" style="--d:2180ms;">R</span><span class="tw-c" style="--d:2260ms;">E</span><span class="tw-c" style="--d:2340ms;">A</span><span class="tw-c" style="--d:2420ms;">T</span><span class="tw-c" style="--d:2500ms;">I</span><span class="tw-c" style="--d:2580ms;">V</span><span class="tw-c" style="--d:2660ms;">E</span></span> <span style="white-space:nowrap;"><span class="tw-c" style="--d:2820ms;">M</span><span class="tw-c" style="--d:2900ms;">I</span><span class="tw-c" style="--d:2980ms;">N</span><span class="tw-c" style="--d:3060ms;">D</span></span><span style="white-space:nowrap;color:#e64243;"><span class="tw-c" style="--d:3220ms;">.</span></span><span class="tw-caret" style="--d:3680ms;" aria-hidden="true"></span></span>
+          </div>
+<div data-reveal="1" dir="ltr" style="margin-top:clamp(40px,6vw,72px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.4vw,18px);text-align:center;">
         <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(1.9rem,7vw,6.4rem);letter-spacing:-.05em;line-height:1;color:#6f0f18;white-space:nowrap;margin-bottom:.12em;">READY TO CREATE</span>
         <span style="display:inline-block;color:#e64243;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(2rem,7.4vw,6.8rem);letter-spacing:-.02em;line-height:1.05;white-space:nowrap;">SOMETHING GREAT?</span>
         <a class="glass-red" href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%F0%9F%99%82" target="_blank" rel="noopener" dir="rtl" style="position:relative;margin-top:clamp(36px,5vw,56px);display:inline-flex;align-items:center;height:64px;padding:0 40px;border-radius:32px 32px 0 32px;color:#6f0f18;font-family:'Assistant',sans-serif;font-weight:800;font-size:21px;white-space:nowrap;transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translate(-2px,-2px);color:#6f0f18;" style-active="transform:translate(3px,4px);">
