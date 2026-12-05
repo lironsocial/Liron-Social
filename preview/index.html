@@ -34,6 +34,23 @@
     html,body{margin:0;background:#f7f5f0;}
     @media (max-width:900px){.proc-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
     @media (max-width:700px){.hdr-cta{display:none !important;}.why-grid,.proc-grid{gap:10px !important;}.why-grid h3,.proc-grid h3{font-size:1.08rem !important;}.why-grid p,.proc-grid p{font-size:.88rem !important;}.why-grid > div,.proc-grid > div{padding:14px !important;}.svc-grid article a{font-size:.85rem !important;}.hero-ctas a,.hero-ctas button{height:48px !important;font-size:15px !important;padding:0 18px !important;}}
+    .car-track{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:18px 2px 10px;margin-top:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+    .car-track::-webkit-scrollbar{display:none;}
+    .car-card{all:unset;cursor:pointer;position:relative;flex:0 0 calc((100% - 4 * clamp(14px,2vw,24px)) / 4.4);aspect-ratio:9/16;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#e9dcd8;box-shadow:0 14px 30px -16px rgba(0,0,0,.35);transition:transform 260ms cubic-bezier(.22,.61,.36,1),box-shadow 260ms ease;}
+    .car-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(0,0,0,.4);}
+    .car-card:focus-visible{outline:3px solid #e64243;outline-offset:3px;}
+    .car-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#6f0f18;background:rgba(251,217,227,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 20px -8px rgba(0,0,0,.4);padding-left:3px;box-sizing:border-box;transition:transform 200ms ease;}
+    .car-card:hover .car-play{transform:translate(-50%,-50%) scale(1.08);}
+    .lb{position:fixed;inset:0;z-index:60;background:rgba(30,10,14,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;animation:lbIn 260ms ease both;}
+    @keyframes lbIn{from{opacity:0}to{opacity:1}}
+    .lb-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;animation:lbPop 320ms cubic-bezier(.22,.61,.36,1) both;}
+    @keyframes lbPop{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+    .lb-video{height:min(78vh,820px);max-width:calc(100vw - 40px);aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);}
+    .lb-bar{display:flex;align-items:center;gap:18px;}
+    .lb-btn{all:unset;cursor:pointer;width:46px;height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#6f0f18;background:rgba(251,217,227,.9);}
+    .lb-close{position:absolute;top:-8px;left:-56px;}
+    @media (max-width:900px){.car-card{flex-basis:calc((100% - 2 * 14px) / 2.3);}}
+    @media (max-width:700px){.cat-nav{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:4px 20px 8px;}.cat-nav::-webkit-scrollbar{display:none;}.car-arrows{display:none !important;}.car-card{flex-basis:62%;}.car-track{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;}.lb-close{left:auto;right:6px;top:6px;}.lb-video{height:min(72vh,680px);}}
     .fab{animation:fabIn 420ms cubic-bezier(.22,.61,.36,1) both;}
     @keyframes fabIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
     span[aria-hidden="true"] > svg{width:100%;height:100%;display:block;}
@@ -279,56 +296,38 @@
           <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:clamp(2.8rem,6.5vw,5.4rem);letter-spacing:-.045em;color:#6f0f18;">TAKE A LOOK</span>
           <span style="display:inline-block;background:#6f0f18;color:#fbd9e3;border-radius:999px;padding:.04em .45em .12em;box-shadow:0 .08em .22em -.04em rgba(0,0,0,.22);transform:rotate(-2deg);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(2.8rem,6.5vw,5.4rem);letter-spacing:-.02em;">AT MY PROJECTS</span>
         </h2>
-        <p style="margin:clamp(18px,2.5vw,26px) 0 0;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;color:#4a2b30;max-width:52ch;">תוכן אמיתי שיצרתי למותגים ועסקים - בחרו תחום וראו איך זה נראה אצלכם.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3.5vw,36px);">
-          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
-            <button class="filter-btn" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:{{ f.bg }};font-size:16px;font-weight:700;color:{{ f.fg }};box-shadow:0 4px 10px -2px rgba(0,0,0,0.2);transition:all 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translate(-2px,-2px);box-shadow:0 7px 16px -3px rgba(0,0,0,0.2);" style-active="transform:translate(2px,2px);box-shadow:0 1px 4px -1px rgba(0,0,0,0.16);">{{ f.title }}</button>
+        <p style="margin:clamp(18px,2.5vw,26px) 0 0;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;color:#4a2b30;max-width:52ch;">תוכן אמיתי שיצרתי למותגים ועסקים - כל קטגוריה מראה יכולת אחרת. בחרו תחום, החליקו ולחצו על סרטון לצפייה.</p>
+        <nav aria-label="קטגוריות עבודות" class="cat-nav" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3.5vw,36px);">
+          <sc-for list="{{ carousels }}" as="c" hint-placeholder-count="6">
+            <button class="glass" onClick="{{ c.jump }}" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;color:#6f0f18;" style-hover="transform:translateY(-1px);">{{ c.title }}</button>
           </sc-for>
-        </div>
+        </nav>
       </div>
-
-      <div class="ph-grid" data-reveal="1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,44px) clamp(12px,2.4vw,36px);max-width:1180px;margin:0 auto;box-sizing:border-box;padding:clamp(36px,5vw,56px) clamp(20px,4vw,64px) 48px;align-items:start;">
-            <sc-for list="{{ phones }}" as="p" hint-placeholder-count="12">
-              <figure style="margin:0;min-width:0;transform:rotate({{ p.rot }});transition:transform 320ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-6px);">
-                <div class="ph-bezel" style="padding:9px;border-radius:44px;background:#2a1418;box-shadow:{{ p.shadow }};">
-                  <div class="ph-screen" data-screen="1" onDragOver="{{ p.onDragOver }}" onDrop="{{ p.onDrop }}" onClick="{{ p.onClick }}" style="position:relative;aspect-ratio:9/16;border-radius:35px;overflow:hidden;background:#fbd9e3;cursor:pointer;">
-                    <div class="ph-notch" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:999px;background:#2a1418;z-index:3;pointer-events:none;"></div>
-                    <sc-if value="{{ p.hasVideo }}" hint-placeholder-val="{{ false }}">
-                      <video ref="{{ p.videoRef }}" onEnded="{{ p.onEnded }}" onTimeUpdate="{{ p.onTime }}" onLoadedMetadata="{{ p.onTime }}" loop="{{ false }}" playsInline="{{ true }}" preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"></video>
-                      <sc-if value="{{ p.isPaused }}" hint-placeholder-val="{{ true }}">
-                        <div style="position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(42,20,24,.18);pointer-events:none;">
-                          <span class="ph-play" style="width:72px;height:72px;border-radius:999px;background:#fbd9e3;color:#6f0f18;box-shadow:0 10px 28px -6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding-left:4px;box-sizing:border-box;">
-                            <x-import component-from-global-scope="DesignSystem_d83544.Icon" name="play" size="{{ 30 }}" hint-size="30px,30px"></x-import>
-                          </span>
-                        </div>
-                      </sc-if>
-                      <div class="ph-ctrl" onClick="{{ p.stop }}" dir="ltr" style="position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;background:rgba(247,245,240,.92);box-shadow:0 6px 18px -6px rgba(0,0,0,.3);cursor:default;">
-                        <button class="ph-skip" onClick="{{ p.back }}" title="10 שניות אחורה" style="all:unset;cursor:pointer;flex:none;width:30px;height:30px;border-radius:999px;color:#6f0f18;display:flex;align-items:center;justify-content:center;" style-hover="background:#fbd9e3;">
-                          <x-import component-from-global-scope="DesignSystem_d83544.Icon" name="rotate-ccw" size="{{ 16 }}" hint-size="16px,16px"></x-import>
-                        </button>
-                        <button onClick="{{ p.toggle }}" title="הפעלה / עצירה" style="all:unset;cursor:pointer;flex:none;width:30px;height:30px;border-radius:999px;background:#6f0f18;color:#fbd9e3;display:flex;align-items:center;justify-content:center;">
-                          <x-import component-from-global-scope="DesignSystem_d83544.Icon" name="{{ p.soundIcon }}" size="{{ 14 }}" hint-size="14px,14px"></x-import>
-                        </button>
-                        <input type="range" min="0" max="1000" step="1" value="{{ p.progress }}" onChange="{{ p.seek }}" aria-label="מיקום בסרטון" style="flex:1;min-width:0;accent-color:#e64243;height:4px;cursor:pointer;">
-                        <button class="ph-skip" onClick="{{ p.fwd }}" title="10 שניות קדימה" style="all:unset;cursor:pointer;flex:none;width:30px;height:30px;border-radius:999px;color:#6f0f18;display:flex;align-items:center;justify-content:center;" style-hover="background:#fbd9e3;">
-                          <x-import component-from-global-scope="DesignSystem_d83544.Icon" name="rotate-cw" size="{{ 16 }}" hint-size="16px,16px"></x-import>
-                        </button>
-                      </div>
-                    </sc-if>
-                    <sc-if value="{{ p.isEmpty }}" hint-placeholder-val="{{ true }}">
-                      <div class="ph-empty" style="position:absolute;inset:14px;border:1.5px dashed rgba(111,15,24,.4);border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;color:#6f0f18;">
-                        <span class="ph-empty-icon" style="width:54px;height:54px;border-radius:14px;background:#e64243;color:#6f0f18;box-shadow:0 6px 13px -2px rgba(0,0,0,0.2);transform:rotate(-5deg);display:flex;align-items:center;justify-content:center;">
-                          <x-import component-from-global-scope="DesignSystem_d83544.Icon" name="clapperboard" size="{{ 22 }}" hint-size="22px,22px"></x-import>
-                        </span>
-                        <span class="ph-empty-title" style="font-size:16px;font-weight:700;">סרטון בקרוב</span>
-                      </div>
-                    </sc-if>
-                  </div>
-                </div>
-                <figcaption class="ph-cap" style="margin-top:12px;text-align:center;font-size:14px;font-weight:700;color:#6f0f18;">{{ p.cat }}</figcaption>
-              </figure>
+      <sc-for list="{{ carousels }}" as="c" hint-placeholder-count="3">
+        <div id="{{ c.anchor }}" class="car" data-reveal="1" style="max-width:1180px;margin:clamp(48px,6vw,72px) auto 0;padding:0 clamp(20px,4vw,64px);">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;">
+            <div>
+              <h3 style="margin:0;font-family:'Assistant',sans-serif;font-weight:800;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;color:#6f0f18;">{{ c.title }}</h3>
+              <p style="margin:6px 0 0;font-size:clamp(.98rem,1.4vw,1.1rem);line-height:1.5;color:#6f545a;">{{ c.desc }}</p>
+            </div>
+            <div class="car-arrows" style="display:flex;gap:8px;flex:none;">
+              <button class="glass" onClick="{{ c.prev }}" aria-label="הסרטון הקודם" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#6f0f18;opacity:{{ c.prevOp }};"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="chevron-right" size="{{ 20 }}" hint-size="20px,20px"></x-import></button>
+              <button class="glass" onClick="{{ c.next }}" aria-label="הסרטון הבא" style="all:unset;cursor:pointer;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#6f0f18;opacity:{{ c.nextOp }};"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="chevron-left" size="{{ 20 }}" hint-size="20px,20px"></x-import></button>
+            </div>
+          </div>
+          <div class="car-track" ref="{{ c.ref }}" onScroll="{{ c.onScroll }}">
+            <sc-for list="{{ c.items }}" as="v" hint-placeholder-count="4">
+              <button class="car-card" onClick="{{ v.open }}" aria-label="{{ v.label }}">
+                <img src="{{ v.poster }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+                <span class="car-play" aria-hidden="true"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="play" size="{{ 22 }}" hint-size="22px,22px"></x-import></span>
+              </button>
             </sc-for>
-      </div>
+          </div>
+          <div aria-hidden="true" style="margin-top:14px;height:3px;border-radius:999px;background:rgba(111,15,24,.12);overflow:hidden;">
+            <div style="height:100%;width:{{ c.bar }};margin-inline-start:{{ c.barStart }};border-radius:999px;background:#e64243;transition:margin 200ms ease,width 200ms ease;"></div>
+          </div>
+        </div>
+      </sc-for>
 
       <div style="margin-top:clamp(36px,5vw,56px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
         <a href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%9C%D7%9E%D7%95%D7%AA%D7%92%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#6f0f18;color:#fbd9e3;font-family:'Assistant',sans-serif;font-weight:800;font-size:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-2px);color:#fbd9e3;" style-active="transform:translateY(1px);">אהבת? בואו נעשה את זה למותג שלך</a>
@@ -521,6 +520,19 @@
       <x-import component-from-global-scope="DesignSystem_d83544.Icon" name="message-circle" size="{{ 26 }}" hint-size="26px,26px"></x-import>
     </a>
   </sc-if>
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="lb" role="dialog" aria-modal="true" aria-label="{{ modalLabel }}" onClick="{{ closeModal }}">
+      <div class="lb-inner" onClick="{{ stopProp }}">
+        <video class="lb-video" src="{{ modalSrc }}" poster="{{ modalPoster }}" controls="{{ true }}" autoPlay="{{ true }}" playsInline="{{ true }}"></video>
+        <div class="lb-bar">
+          <button class="lb-btn" onClick="{{ modalPrev }}" aria-label="הסרטון הקודם"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="chevron-right" size="{{ 22 }}" hint-size="22px,22px"></x-import></button>
+          <span style="font-weight:700;font-size:15px;color:#fbd9e3;">{{ modalLabel }}</span>
+          <button class="lb-btn" onClick="{{ modalNext }}" aria-label="הסרטון הבא"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="chevron-left" size="{{ 22 }}" hint-size="22px,22px"></x-import></button>
+        </div>
+        <button class="lb-btn lb-close" onClick="{{ closeModal }}" aria-label="סגירה"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="x" size="{{ 22 }}" hint-size="22px,22px"></x-import></button>
+      </div>
+    </div>
+  </sc-if>
   <footer style="box-shadow:0 -8px 28px -14px rgba(0,0,0,.2);background:#fbd9e3;">
     <div style="max-width:1180px;margin:0 auto;padding:28px clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
       <img src="assets/logo.png" alt="Liron Social" style="height:56px;width:auto;display:block;">
@@ -546,6 +558,7 @@ const FAQ = [
   ['האם את יכולה להציע רעיונות ותסריטים בעצמך?', 'כן! אני מלווה את התהליך משלב הרעיון והקונספט ועד לתסריט, צילום ועריכה, כך שלא צריך להגיע עם רעיון מוכן.'],
   ['האם את מנהלת את כל עמוד הסושיאל או רק יוצרת תוכן?', 'אני מציעה גם יצירת תוכן נקודתית וגם ניהול סושיאל שוטף, בהתאם לצרכים של העסק.'],
 ];
+const DESC = {"beauty": "סרטוני UGC למותגי טיפוח וקוסמטיקה - מציגים את המוצר בצורה אישית ואמינה.", "digital": "הסבר של מוצר דיגיטלי בצורה פשוטה ומושכת - גם כשאין מה למשש.", "recipes": "תוכן אוכל שמעורר תיאבון - מתכונים, מוצרים ומקומות.", "places": "המלצות על מקומות ועסקים שגורמות לרצות להגיע.", "lifestyle": "תוכן לייף סטייל טבעי שמשלב מותג בתוך היום-יום.", "daily": "צילום ועריכה עם אווירה - כאן רואים את הסגנון שלי."};
 const NICHES = ['אופנה', 'תזונה טבעונית', 'וולנס', 'לייף סטייל', 'זוגיות', 'טיולים'];
 const TILTS = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
 const DB = 'liron-portfolio-videos';
@@ -568,12 +581,21 @@ async function idbOp(mode, fn) {
 }
 
 class Component extends DCLogic {
-  state = { page: 0, videos: {}, faq: -1, unmuted: null, filter: 'all' };
+  state = { page: 0, videos: {}, faq: -1, unmuted: null, filter: 'all', modal: null, car: {} };
+  carRefs = {};
+  onKey = e => { if (!this.state.modal) return; if (e.key === 'Escape') this.closeModal(); if (e.key === 'ArrowLeft') this.stepModal(1); if (e.key === 'ArrowRight') this.stepModal(-1); };
+  openModal(cat, i) { this.setState({ modal: { cat, i } }); document.body.style.overflow = 'hidden'; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'video-' + cat + '-' + (i + 1), title: 'סרטון', event: true }); } catch (e) {} }
+  closeModal() { this.setState({ modal: null }); document.body.style.overflow = ''; }
+  stepModal(d) { const m = this.state.modal; if (!m) return; const c = CATS.find(x => x.key === m.cat); this.setState({ modal: { cat: m.cat, i: (m.i + d + c.count) % c.count } }); }
+  carScroll(key, dir) { const el = this.carRefs[key]; if (!el) return; const card = el.querySelector('.car-card'); const step = card ? card.getBoundingClientRect().width + 20 : el.clientWidth * 0.8; el.scrollBy({ left: -dir * step, behavior: 'smooth' }); }
+  carUpdate(key) { const el = this.carRefs[key]; if (!el) return; const max = el.scrollWidth - el.clientWidth; const pos = Math.abs(el.scrollLeft); const vis = el.clientWidth / el.scrollWidth; const cur = this.state.car[key] || {}; const n = { p: max > 0 ? pos / max : 0, v: vis }; if (Math.abs((cur.p || 0) - n.p) > 0.01 || Math.abs((cur.v || 0) - n.v) > 0.01) this.setState(s => ({ car: { ...s.car, [key]: n } })); }
   mainRef = React.createRef();
 
   componentDidMount() {
     const i = PAGES.indexOf((location.hash || '').slice(1));
     window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('keydown', this.onKey);
+    setTimeout(() => CATS.forEach(c => this.carUpdate(c.key)), 600);
     if (i > 0) setTimeout(() => this.go(i), 300);
     this.loadVideos();
     this.setupReveal();
@@ -649,6 +671,7 @@ class Component extends DCLogic {
     history.replaceState(null, '', location.pathname + '#' + PAGES[i]);
   }
 
+  modalVals() { const m = this.state.modal; if (!m) return { modalOpen: false, modalSrc: '', modalPoster: '', modalLabel: '', closeModal: () => {}, stopProp: () => {}, modalPrev: () => {}, modalNext: () => {} }; const c = CATS.find(x => x.key === m.cat); return { modalOpen: true, modalSrc: 'videos/' + m.cat + '-' + (m.i + 1) + '.mp4', modalPoster: 'videos/posters/' + m.cat + '-' + (m.i + 1) + '.jpg', modalLabel: c.title + ' · ' + (m.i + 1) + '/' + c.count, closeModal: () => this.closeModal(), stopProp: e => e.stopPropagation(), modalPrev: () => this.stepModal(-1), modalNext: () => this.stepModal(1) }; }
   renderVals() {
     const { page, videos, faq, unmuted, filter } = this.state;
     const stagger = this.props.staggerPhones ?? true;
@@ -717,7 +740,9 @@ class Component extends DCLogic {
     }));
     return {
       mainRef: this.mainRef,
-      goCover: () => this.go(0), goServices: () => this.go(1), goProjects: () => this.go(2), goAbout: () => this.go(3), goContact: () => this.go(4), showFab: this.state.fab,
+      goCover: () => this.go(0), goServices: () => this.go(1), goProjects: () => this.go(2), goAbout: () => this.go(3), goContact: () => this.go(4), showFab: this.state.fab && !this.state.modal,
+      ...this.modalVals(),
+      carousels: CATS.map(c => { const st = this.state.car[c.key] || { p: 0, v: 1 }; const w = Math.max(0.12, Math.min(1, st.v)); return { title: c.title, desc: DESC[c.key] || '', anchor: 'car-' + c.key, ref: el => { if (el) this.carRefs[c.key] = el; }, onScroll: () => this.carUpdate(c.key), prev: () => this.carScroll(c.key, -1), next: () => this.carScroll(c.key, 1), prevOp: st.p > 0.01 ? 1 : 0.35, nextOp: st.p < 0.99 && st.v < 0.99 ? 1 : 0.35, bar: (w * 100).toFixed(1) + '%', barStart: ((1 - w) * st.p * 100).toFixed(1) + '%', jump: () => { const el = document.getElementById('car-' + c.key); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, items: Array.from({ length: c.count }, (_, i) => ({ poster: 'videos/posters/' + c.key + '-' + (i + 1) + '.jpg', label: 'צפייה בסרטון ' + (i + 1) + ' - ' + c.title, open: () => this.openModal(c.key, i) })) }; }),
       nav: NAV_LABELS.map((label, i) => ({
         label, go: () => this.go(i),
         color: page === i ? '#fbd9e3' : '#6f0f18',
