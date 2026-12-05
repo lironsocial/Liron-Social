@@ -32,7 +32,7 @@
   <script src="./image-slot.js"></script>
   <style>
     html,body{margin:0;background:#f7f5f0;}
-    @media (max-width:900px){.proc-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+    @media (max-width:900px){.who-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}.proc-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
     @media (max-width:700px){.hdr-cta{display:none !important;}.why-grid,.proc-grid{gap:10px !important;}.why-grid h3,.proc-grid h3{font-size:1.08rem !important;}.why-grid p,.proc-grid p{font-size:.88rem !important;}.why-grid > div,.proc-grid > div{padding:14px !important;}.svc-grid article a{font-size:.85rem !important;}.hero-ctas a,.hero-ctas button{height:48px !important;font-size:15px !important;padding:0 18px !important;}}
     .car-track{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:18px 2px 10px;margin-top:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
     .car-track::-webkit-scrollbar{display:none;}
@@ -244,9 +244,11 @@
             </div>
             <p style="margin:0;font-family:'Instrument Serif','Assistant',serif;font-style:italic;font-size:1.25rem;color:#d0302f;">תוכן שמיוצר על ידי המשתמש.</p>
             <div style="height:1.5px;background:#fbd9e3;"></div>
+            <div class="svc-desc" style="display:flex;flex-direction:column;gap:12px;">
             <p style="margin:0;font-size:1.0625rem;line-height:1.65;text-wrap:pretty;">תוכן אותנטי, אמין ומדויק שמותאם אישית אליך ומספר את הסיפור של המותג שלך.</p>
             <p style="margin:0;font-size:1.0625rem;line-height:1.65;text-wrap:pretty;">התוכן משמש לקידום אורגני וממומן בכל הפלטפורמות.</p>
-            <p style="margin:6px 0 0;font-size:1.0625rem;line-height:1.65;font-weight:700;color:#6f0f18;">השירות כולל:</p>
+            </div>
+            <p class="svc-inc" style="margin:6px 0 0;font-size:1.0625rem;line-height:1.65;font-weight:700;color:#6f0f18;">השירות כולל:</p>
             <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 20px;">
               <sc-for list="{{ ugcItems }}" as="s" hint-placeholder-count="6">
                 <li style="display:flex;align-items:center;gap:10px;font-size:1.0625rem;line-height:1.4;">
@@ -268,8 +270,10 @@
             </div>
             <p dir="ltr" style="margin:0;text-align:right;font-family:'Instrument Serif','Assistant',serif;font-style:italic;font-size:1.25rem;color:#d0302f;">Instagram · TikTok · Facebook</p>
             <div style="height:1.5px;background:#fbd9e3;"></div>
+            <div class="svc-desc" style="display:flex;flex-direction:column;gap:12px;">
             <p style="margin:0;font-size:1.0625rem;line-height:1.65;text-wrap:pretty;">ניהול סושיאל שוטף בכל הפלטפורמות - אינסטגרם, טיקטוק ופייסבוק.</p>
-            <p style="margin:6px 0 0;font-size:1.0625rem;line-height:1.65;font-weight:700;color:#6f0f18;">השירות כולל:</p>
+            </div>
+            <p class="svc-inc" style="margin:6px 0 0;font-size:1.0625rem;line-height:1.65;font-weight:700;color:#6f0f18;">השירות כולל:</p>
             <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 20px;">
               <sc-for list="{{ socialItems }}" as="s" hint-placeholder-count="6">
                 <li style="display:flex;align-items:center;gap:10px;font-size:1.0625rem;line-height:1.4;">
@@ -331,7 +335,6 @@
 
       <div style="margin-top:clamp(36px,5vw,56px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
         <a href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9A%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%9C%D7%9E%D7%95%D7%AA%D7%92%20%D7%A9%D7%9C%D7%99" target="_blank" rel="noopener" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#6f0f18;color:#fbd9e3;font-family:'Assistant',sans-serif;font-weight:800;font-size:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-2px);color:#fbd9e3;" style-active="transform:translateY(1px);">אהבת? בואו נעשה את זה למותג שלך</a>
-        <span style="font-size:15px;font-weight:600;color:#6f545a;">שיחת היכרות קצרה, בלי התחייבות</span>
       </div>
     </section>
 
@@ -346,7 +349,7 @@
         <div class="glass" style="border-radius:20px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;">
           <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:2.4rem;line-height:1;color:#e64243;">01</span>
           <h3 style="margin:0;font-family:'Assistant',sans-serif;font-weight:800;font-size:1.35rem;color:#6f0f18;">היכרות</h3>
-          <p style="margin:0;font-size:1.02rem;line-height:1.6;color:#4a2b30;">מכירים את המותג, הקהל והמטרות שלך - כדי שהתוכן ידבר בדיוק אליהם.</p>
+          <p style="margin:0;font-size:1.02rem;line-height:1.6;color:#4a2b30;">מכירים את המותג/העסק, הקהל והמטרות שלך - כדי שהתוכן ידבר בדיוק אליהם.</p>
         </div>
         <div class="glass" style="border-radius:20px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;">
           <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:2.4rem;line-height:1;color:#e64243;">02</span>
@@ -366,7 +369,7 @@
       </div>
       <div style="margin-top:clamp(36px,5vw,56px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
         <a href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA%20%D7%A7%D7%A6%D7%A8%D7%94" target="_blank" rel="noopener" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#6f0f18;color:#fbd9e3;font-family:'Assistant',sans-serif;font-weight:800;font-size:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-2px);color:#fbd9e3;" style-active="transform:translateY(1px);">בואו נתחיל בשיחת היכרות</a>
-        <span style="font-size:15px;font-weight:600;color:#6f545a;">בלי התחייבות · נדבר על המותג שלך ונראה אם זה מתאים</span>
+        <span style="font-size:15px;font-weight:600;color:#6f545a;">נדבר על המותג או העסק שלך ונראה איך אני יכולה לעזור</span>
       </div>
     </section>
 
@@ -377,7 +380,7 @@
         <span style="display:inline-block;background:#6f0f18;color:#fbd9e3;border-radius:.2em;padding:.02em .32em .1em;box-shadow:0 .08em .22em -.04em rgba(0,0,0,.22);transform:rotate(-3deg);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(2.8rem,6.5vw,5.4rem);letter-spacing:-.02em;">WHO?</span>
       </h2>
       <p data-reveal="1" style="margin:0 0 clamp(28px,4vw,44px);font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.6;color:#4a2b30;">למי השירותים שלי מתאימים.</p>
-      <div class="why-grid" data-reveal="1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);">
+      <div class="why-grid who-grid" data-reveal="1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);">
         <div class="glass" style="border-radius:20px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;">
           <span style="width:44px;height:44px;border-radius:12px;background:#e64243;color:#6f0f18;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 13px -2px rgba(0,0,0,.2);"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="store" size="{{ 22 }}" hint-size="22px,22px"></x-import></span>
           <h3 style="margin:4px 0 0;font-family:'Assistant',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.25;color:#6f0f18;">עסקים קטנים ועצמאים</h3>
@@ -389,11 +392,6 @@
           <p style="margin:0;font-size:1.02rem;line-height:1.6;color:#4a2b30;">שצריכים תוכן UGC אמין לקמפיינים ולרשתות.</p>
         </div>
         <div class="glass" style="border-radius:20px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;">
-          <span style="width:44px;height:44px;border-radius:12px;background:#e64243;color:#6f0f18;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 13px -2px rgba(0,0,0,.2);"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="building-2" size="{{ 22 }}" hint-size="22px,22px"></x-import></span>
-          <h3 style="margin:4px 0 0;font-family:'Assistant',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.25;color:#6f0f18;">חברות</h3>
-          <p style="margin:0;font-size:1.02rem;line-height:1.6;color:#4a2b30;">שמחפשות ניהול סושיאל שוטף, עקבי ומקצועי.</p>
-        </div>
-        <div class="glass" style="border-radius:20px;padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;">
           <span style="width:44px;height:44px;border-radius:12px;background:#e64243;color:#6f0f18;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 13px -2px rgba(0,0,0,.2);"><x-import component-from-global-scope="DesignSystem_d83544.Icon" name="users" size="{{ 22 }}" hint-size="22px,22px"></x-import></span>
           <h3 style="margin:4px 0 0;font-family:'Assistant',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.25;color:#6f0f18;">סוכנויות שיווק ודיגיטל</h3>
           <p style="margin:0;font-size:1.02rem;line-height:1.6;color:#4a2b30;">שצריכות יוצרת תוכן שיודעת לעבוד לפי בריף.</p>
@@ -401,7 +399,7 @@
       </div>
       <div style="margin-top:clamp(36px,5vw,56px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
         <a href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%9E%D7%95%D7%AA%D7%92%20%D7%A9%D7%A6%D7%A8%D7%99%D7%9A%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%90%D7%99%D7%9A%20%D7%90%D7%AA%20%D7%99%D7%9B%D7%95%D7%9C%D7%94%20%D7%9C%D7%A2%D7%96%D7%95%D7%A8" target="_blank" rel="noopener" style="all:unset;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#6f0f18;color:#fbd9e3;font-family:'Assistant',sans-serif;font-weight:800;font-size:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.35);transition:transform 120ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translateY(-2px);color:#fbd9e3;" style-active="transform:translateY(1px);">יש לכם מותג שצריך תוכן?</a>
-        <span style="font-size:15px;font-weight:600;color:#6f545a;">נשמח לשמוע עליכם - שיחה קצרה, בלי התחייבות</span>
+        <span style="font-size:15px;font-weight:600;color:#6f545a;">אשמח לשמוע עליכם</span>
       </div>
     </section>
 
@@ -558,7 +556,7 @@ const FAQ = [
   ['האם את יכולה להציע רעיונות ותסריטים בעצמך?', 'כן! אני מלווה את התהליך משלב הרעיון והקונספט ועד לתסריט, צילום ועריכה, כך שלא צריך להגיע עם רעיון מוכן.'],
   ['האם את מנהלת את כל עמוד הסושיאל או רק יוצרת תוכן?', 'אני מציעה גם יצירת תוכן נקודתית וגם ניהול סושיאל שוטף, בהתאם לצרכים של העסק.'],
 ];
-const DESC = {"beauty": "סרטוני UGC למותגי טיפוח וקוסמטיקה - מציגים את המוצר בצורה אישית ואמינה.", "digital": "הסבר של מוצר דיגיטלי בצורה פשוטה ומושכת - גם כשאין מה למשש.", "recipes": "תוכן אוכל שמעורר תיאבון - מתכונים, מוצרים ומקומות.", "places": "המלצות על מקומות ועסקים שגורמות לרצות להגיע.", "lifestyle": "תוכן לייף סטייל טבעי שמשלב מותג בתוך היום-יום.", "daily": "צילום ועריכה עם אווירה - כאן רואים את הסגנון שלי."};
+const DESC = {"beauty": "סרטוני UGC למותגי טיפוח וקוסמטיקה - מציגים את המוצר בצורה אישית ואמינה.", "digital": "הסבר של מוצר דיגיטלי בצורה פשוטה ומושכת.", "recipes": "מתכונים, טבעונות, ומה שביניהם.", "places": "המלצות על מקומות ועסקים שגורמות לרצות להגיע.", "lifestyle": "תוכן לייף סטייל טבעי שמשלב מותג בתוך היום-יום.", "daily": "צילום ועריכה עם אווירה - כאן רואים את הסגנון שלי."};
 const NICHES = ['אופנה', 'תזונה טבעונית', 'וולנס', 'לייף סטייל', 'זוגיות', 'טיולים'];
 const TILTS = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
 const DB = 'liron-portfolio-videos';
@@ -595,6 +593,8 @@ class Component extends DCLogic {
     const i = PAGES.indexOf((location.hash || '').slice(1));
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('keydown', this.onKey);
+    this.alignSvc = () => { const ds = [...document.querySelectorAll('.svc-desc')]; ds.forEach(d => d.style.minHeight = ''); if (ds.length < 2) return; const inc = [...document.querySelectorAll('.svc-inc')]; const tops = inc.map(e => e.getBoundingClientRect().top - e.closest('article').getBoundingClientRect().top); const mx = Math.max(...tops); ds.forEach((d, i) => { const diff = mx - tops[i]; if (diff > 0.5) d.style.minHeight = (d.getBoundingClientRect().height + diff) + 'px'; }); };
+    window.addEventListener('resize', this.alignSvc); setTimeout(this.alignSvc, 400); setTimeout(this.alignSvc, 1500); if (document.fonts) document.fonts.ready.then(() => this.alignSvc());
     setTimeout(() => CATS.forEach(c => this.carUpdate(c.key)), 600);
     if (i > 0) setTimeout(() => this.go(i), 300);
     this.loadVideos();
