@@ -77,6 +77,17 @@
       .svc-grid li > span:first-child{position:absolute !important;inset-inline-start:0;top:2px;width:16px !important;height:16px !important;border-radius:5px !important;}
       .svc-grid li > span:first-child span[aria-hidden]{width:10px !important;height:10px !important;}
     }
+    @media (max-width:700px){
+      #contact a.glass{flex-direction:row !important;align-items:center !important;gap:14px !important;padding:12px 16px !important;border-radius:16px !important;}
+      #contact a.glass > div:first-child{flex:none;}
+      #contact a.glass > div:first-child > div{display:none !important;}
+      #contact a.glass > div:first-child > span{width:40px !important;height:40px !important;border-radius:12px !important;}
+      #contact a.glass > div:first-child > span span[aria-hidden]{width:20px !important;height:20px !important;}
+      #contact a.glass > div:last-child > div:first-child{font-size:11px !important;margin-bottom:2px !important;}
+      #contact a.glass > div:last-child > div:last-child{font-size:1.1rem !important;}
+      #contact .glass + .glass, #contact a.glass{margin:0;}
+      #contact .ct-grid{gap:10px !important;}
+    }
     .filter-btn{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
     .rv{opacity:0;transform:translate3d(0,32px,0);transition:opacity 900ms cubic-bezier(.22,.61,.36,1),transform 900ms cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
     .rv.rv-in{opacity:1;transform:none;}
@@ -425,7 +436,7 @@
         <p style="margin:28px 0 0;font-family:'Assistant',sans-serif;font-weight:800;font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2;color:#6f0f18;">התרשמתם? בואו נעבוד יחד</p>
       </div>
 
-      <div data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:clamp(36px,5vw,52px);">
+      <div class="ct-grid" data-reveal="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:clamp(36px,5vw,52px);">
         <a class="glass" href="https://wa.me/972524093322?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%A8%D7%95%D7%9F%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%F0%9F%99%82" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:28px;padding:28px;border-radius:22px;box-shadow:0 10px 22px -4px rgba(0,0,0,0.2);color:#6f0f18;transition:all 160ms cubic-bezier(.22,.61,.36,1);" style-hover="transform:translate(-3px,-3px);box-shadow:0 14px 32px -6px rgba(0,0,0,0.2);color:#6f0f18;" style-active="transform:translate(3px,4px);box-shadow:0 3px 6px -1px rgba(0,0,0,0.16);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="width:56px;height:56px;border-radius:14px;background:#fbd9e3;color:#6f0f18;box-shadow:0 6px 13px -2px rgba(0,0,0,0.2);transform:rotate(-5deg);display:flex;align-items:center;justify-content:center;">
