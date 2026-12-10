@@ -567,7 +567,7 @@ const GROUPS = [
 const GDESC = { all: 'מבחר מהעבודות שלי מכל התחומים. החליקו כדי לראות עוד, או בחרו תחום.', life: 'תוכן יום-יומי עם אווירה - לייף סטייל, צילום ועריכה בסגנון שלי.' };
 const groupOf = id => GROUPS.find(g => g.ids.includes(id));
 // סדר הסרטונים הראשונים ב'הכל' - אפשר לשנות כאן
-const FIRST = ['lifestyle-1', 'beauty-4', 'digital-4', 'digital-2', 'recipes-1'];
+const FIRST = ['beauty-5', 'lifestyle-1', 'beauty-4', 'digital-4', 'digital-2', 'recipes-1'];
 const listFor = tab => { if (tab !== 'all') return GROUPS.find(g => g.key === tab).ids; const out = [...FIRST]; const mx = Math.max(...GROUPS.map(g => g.ids.length)); for (let i = 0; i < mx; i++) GROUPS.forEach(g => { if (g.ids[i] && !FIRST.includes(g.ids[i])) out.push(g.ids[i]); }); return out; };
 const NICHES = ['אופנה', 'תזונה טבעונית', 'וולנס', 'לייף סטייל', 'זוגיות', 'טיולים'];
 const TILTS = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
